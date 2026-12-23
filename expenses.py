@@ -1,3 +1,6 @@
+from tracker import add_expense
+
+
 import json
 
 try:
@@ -8,6 +11,10 @@ except FileNotFoundError:
 
 
 print("Welcome to Expense Tracker!")
+
+
+   
+
 
 
 while True:
@@ -26,20 +33,16 @@ while True:
 
 
    try:
-    amount = float(input("Money spent: "))
+      amount = float(input("Money spent: "))
    except ValueError:
-    print("Enter a number")
-    continue
+      print("Enter a number")
+      continue
 
 
-   if category in expenses:
-    expenses[category] += amount
-   else:
-    expenses[category] = amount
+   add_expense(expenses, category, amount)
 
-   
 for category, total in expenses.items():
-    print(f"{category}: {total}")
+     print(f"{category}: {total}")
 
 with open("expenses.json", "w") as f:
     json.dump(expenses, f)

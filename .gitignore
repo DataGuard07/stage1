@@ -1,2 +1,4 @@
 history.txt
 expenses.json
+__pycache__/
+expenses.json
