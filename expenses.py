@@ -1,6 +1,15 @@
+import json
+
+try:
+    with open("expenses.json") as f:
+        expenses = json.load(f)
+except FileNotFoundError:
+    expenses = {}
+
+
 print("Welcome to Expense Tracker!")
 
-expenses = {}
+
 while True:
 
    category = input("Category (or q to exit): ")
@@ -31,3 +40,6 @@ while True:
    
 for category, total in expenses.items():
     print(f"{category}: {total}")
+
+with open("expenses.json", "w") as f:
+    json.dump(expenses, f)
