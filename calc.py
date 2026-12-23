@@ -1,4 +1,7 @@
 def calculate(a,b,op):
+
+
+
    if op == "+":
       return a+b
     
@@ -9,14 +12,21 @@ def calculate(a,b,op):
        return a*b
 
    elif op == "/":
-        if b == 0:
+       if b == 0:
             return "Error"
-        else:
+       else:
            return a/b
   
    else:
          return "Unknown Operator!"
 
+   
+  
+
+
+
+
+history = []
 
 while True:
 
@@ -29,6 +39,16 @@ while True:
 
    op = input("Operator: ")
 
-   print(calculate(a, b, op))
+   
+
+   result = calculate(a, b, op)
+   print(result)
+
+   history.append(result)
+
+for item in history:
+    print(item)
+
+   
 
    
