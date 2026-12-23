@@ -34,11 +34,15 @@ while True:
 
    if text == "q":
        break
-   a = float(text)
-   b = float(input("Second Number: "))
+
+   try:
+     a = float(text)
+     b = float(input("Second Number: "))
+   except ValueError:
+     print("Please enter a number")
+     continue
 
    op = input("Operator: ")
-
    
 
    result = calculate(a, b, op)
