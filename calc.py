@@ -44,10 +44,15 @@ while True:
    result = calculate(a, b, op)
    print(result)
 
-   history.append(result)
+   history.append(f"{a} {op} {b} = {result}")
 
 for item in history:
     print(item)
+
+
+with open("history.txt", "a") as f:
+    for item in history:
+        f.write(str(item) + "\n")
 
    
 
