@@ -1,19 +1,25 @@
-a = float(input("First Number: "))
-b = float(input("Second Number: "))
+while True:
 
-op = input("Operator: ")
+   text = input("First Number (or q to exit)")
 
-if op == "+":
-  print(a+b)
+   if text == "q":
+       break
+   a = float(text)
+   b = float(input("Second Number: "))
 
-elif op == "-":
-   print(a-b)
+   op = input("Operator: ")
 
-elif op== "*":
-   print(a*b)
+   if op == "+":
+    print(a+b)
 
-elif op == "/":
-    if b == 0:
-        print("Division failed")
-    else:
-        print(a / b)
+   elif op == "-":
+    print(a-b)
+
+   elif op== "*":
+     print(a*b)
+
+   elif op == "/":
+     if b == 0:
+         print("Division failed")
+     else:
+         print(a / b)
